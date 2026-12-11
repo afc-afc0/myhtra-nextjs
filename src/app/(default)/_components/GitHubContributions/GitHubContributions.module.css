@@ -57,3 +57,14 @@
 .day[data-level='4'] {
   background-color: var(--contribution-color);
 }
+
+.tabs {
+  width: 100%;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-s);
+  padding-top: var(--padding-s);
+}

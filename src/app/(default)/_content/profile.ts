@@ -87,6 +87,8 @@ export const experience = [
 export const currentRole = experience[0]
 
 export const githubUsername = 'afc-afc0'
+// Year the GitHub account was created: the first year the contributions section offers.
+export const githubSinceYear = 2018
 
 export const links = {
   email: 'mailto:ahmet_fatih_cengiz@hotmail.com',
