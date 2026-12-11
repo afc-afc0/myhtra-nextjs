@@ -1,5 +1,5 @@
 ---
-name: resume
+name: edit-resume
 description: Edit Ahmet's resume and the site's experience or projects. Use when adding a job, achievement, project or certificate, or rewording the resume.
 ---
 

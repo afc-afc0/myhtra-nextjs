@@ -1,6 +1,6 @@
 // Facts only, in Ahmet's own wording (from the profile card, commit d3374b7). **Bold** marks what matters most.
 // `highlights` are the short home-page version. `resume.bullets` follow the Headless Headhunter template
-// (see .claude/skills/resume): a plain-English summary first, then keyword + how + result, past tense, no bold.
+// (see .claude/skills/edit-resume): a plain-English summary first, then keyword + how + result, past tense, no bold.
 
 export const experience = [
   {
