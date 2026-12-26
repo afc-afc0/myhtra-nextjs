@@ -1,13 +1,15 @@
-'use client'
-
+import type { Metadata } from 'next'
 import { PageContainer } from '@components/ui/PageContainer/PageContainer'
-import { Posts } from '../../../components/ui/Posts/Posts'
-import { CreatePostDialog } from '../../../components/ui/Posts/CreatePostDialog/CreatePostDialog'
+import { Posts } from '@components/ui/Posts/Posts'
 
-export default function Home() {
+export const metadata: Metadata = {
+  alternates: { canonical: '/blog' },
+  title: 'Blog'
+}
+
+export default function Blog() {
   return (
     <PageContainer>
-      <CreatePostDialog />
       <Posts />
     </PageContainer>
   )

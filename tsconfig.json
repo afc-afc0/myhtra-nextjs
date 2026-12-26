@@ -25,23 +25,11 @@
       "@components/*": [
         "./src/components/*"
       ],
-      "@contexts/*": [
-        "./src/contexts/*"
-      ],
       "@utils/*": [
         "./src/utils/*"
       ],
       "@public/*": [
         "./public/*"
-      ],
-      "@api/*": [
-        "./src/app/api/*"
-      ],
-      "@hooks/*": [
-        "./src/hooks/*"
-      ],
-      "@simpleflow/*": [
-        "./src/components/simpleflow/*"
       ]
     },
     "target": "ES2017"

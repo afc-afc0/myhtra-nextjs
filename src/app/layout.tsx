@@ -2,8 +2,7 @@ import './globals.css'
 import type { Metadata, Viewport } from 'next'
 import { Rubik } from 'next/font/google'
 import { Navbar } from '@components/ui/Navbar/Navbar'
-import { ClientSideContextProviders } from '@contexts/ClientSideContextProviders/ClientSideContextProviders'
-import { Toaster } from '@components/ui/Toast/Toaster/Toaster'
+import { ThemeProvider } from 'next-themes'
 import { siteUrl } from '@utils/site/site'
 
 const rubik = Rubik({ subsets: ['latin'] })
@@ -48,11 +47,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={rubik.className}>
-        <ClientSideContextProviders>
+        <ThemeProvider>
           <Navbar />
           {children}
-          <Toaster />
-        </ClientSideContextProviders>
+        </ThemeProvider>
       </body>
     </html>
   )
