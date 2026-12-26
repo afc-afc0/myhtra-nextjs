@@ -2,3 +2,7 @@
 # unrs-resolver's postinstall only re-checks native bindings; the binary already comes from its optional deps.
 allowBuilds:
   unrs-resolver: false
+
+# styled-jsx (inside Next.js) pulls in an old semver with a known slow-regex bug.
+overrides:
+  'semver@6': ^6.3.2
