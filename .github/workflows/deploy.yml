@@ -1,0 +1,40 @@
+name: Deploy
+
+# Publishes to Azure Static Web Apps. The daily run refreshes the GitHub contributions graph.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
+      # The page hides the graph when GitHub can't be reached; keep the last good version online instead
+      - name: Check the GitHub graph is there
+        run: grep -q 'data-level' out/index.html
+
+      - uses: Azure/static-web-apps-deploy@v1
+        with:
+          action: upload
+          app_location: out
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          skip_api_build: true
+          skip_app_build: true

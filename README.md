@@ -27,4 +27,8 @@ pnpm lint
 pnpm build   # writes the site to out/
 ```
 
-Response headers are in `public/staticwebapp.config.json` (Azure Static Web Apps). The GitHub graph is read at build time, so it is as fresh as the last build.
+## Publish
+
+Push to `main`. GitHub Actions (`deploy.yml`) builds the site and publishes it to Azure Static Web Apps. It also runs daily, because the GitHub graph is read at build time.
+
+Response headers are in `public/staticwebapp.config.json`.
